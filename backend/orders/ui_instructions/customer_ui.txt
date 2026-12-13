@@ -1,0 +1,25 @@
+================================================================================
+APP: orders | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Checkout & Order Placement
+1. Screen: Checkout Page -> Load Addresses & Shipping Options
+   - Addresses: GET /api/v1/accounts/customer/addresses/
+   - Shipping Methods: GET /api/v1/orders/customer/shipping-methods/
+2. Screen: Place Order Button
+   - API: POST /api/v1/orders/customer/checkout/
+   - Auth: Bearer Token (#C)
+   - Body: { "address_id": 1, "shipping_method_id": 1, "payment_method": "COD", "customer_note": "Call before delivery" }
+   - Response: { success, message, data: { id, order_number, total_amount, items, shipping_address, status_history } }
+
+FLOW 2: My Orders, Tracking Timeline, Cancellation & Returns
+1. Screen: My Orders Page
+   - API: POST /api/v1/orders/customer/list/ | Body: { "status": null, "page": 1, "page_size": 20 }
+2. Screen: Order Detail & Live Tracking Timeline
+   - API: GET /api/v1/orders/customer/<order_id>/
+3. Screen: Cancel Order Modal (for PENDING / CONFIRMED orders)
+   - API: POST /api/v1/orders/customer/<order_id>/cancel/ | Body: { "reason": "Ordered wrong size" }
+4. Screen: Request Return Modal (for DELIVERED orders)
+   - API: POST /api/v1/orders/customer/<order_id>/returns/
+     Content-Type: multipart/form-data
+     Fields: order_item_id, quantity, reason, description, evidence_image (<optional photo>)

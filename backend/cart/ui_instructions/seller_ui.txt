@@ -1,0 +1,7 @@
+================================================================================
+APP: cart | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+NOTE: Sellers do not directly access customer cart or wishlist endpoints.
+- Once a customer checks out a cart via POST /api/v1/orders/customer/checkout/,
+  the seller sees those items in POST /api/v1/orders/seller/list/.

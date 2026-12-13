@@ -1,0 +1,10 @@
+================================================================================
+APP: products | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Emergency Product & S3 Media Purge
+1. Screen: Superadmin -> Product Moderation / Compliance Detail -> Permanent Delete
+   - API: DELETE /api/v1/products/superadmin/<product_id>/force-delete/
+   - Auth: Bearer Token (#SA)
+   - Purpose: Permanently deletes counterfeit/prohibited products, purges S3 gallery images, and writes an immutable AuditLog entry.
+   - Note: Superadmin also has full access to all #A Admin catalog and product moderation endpoints.

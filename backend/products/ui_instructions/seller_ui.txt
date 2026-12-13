@@ -1,0 +1,37 @@
+================================================================================
+APP: products | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+FLOW 1: Create & Manage Products (Requires KYC APPROVED)
+1. Screen: Seller -> Products -> Add Product Form
+   - Pre-load dropdowns:
+     * GET /api/v1/products/customer/types/
+     * GET /api/v1/products/customer/categories/?product_type_id=<id>
+     * GET /api/v1/products/customer/brands/
+   - Submit Product: POST /api/v1/products/seller/
+     Content-Type: multipart/form-data
+     Fields: product_type_id, category_id, brand_id, sku, title, short_description, description, base_price, compare_at_price, stock_quantity, low_stock_threshold, images (multiple files)
+2. Screen: Seller -> My Products Table
+   - API: POST /api/v1/products/seller/list/
+   - Body: { "q": "", "moderation_status": null, "low_stock_only": false, "page": 1, "page_size": 20 }
+3. Screen: Seller -> Edit / Delete Product
+   - Detail: GET /api/v1/products/seller/<product_id>/
+   - Update: PATCH /api/v1/products/seller/<product_id>/
+   - Delete: DELETE /api/v1/products/seller/<product_id>/
+
+FLOW 2: Product Gallery (S3), Variants & Specifications
+1. Add Single Image: POST /api/v1/products/seller/<product_id>/images/ (multipart/form-data: image, is_primary, sort_order)
+2. Delete Image: DELETE /api/v1/products/seller/images/<image_id>/
+3. Add Variant: POST /api/v1/products/seller/<product_id>/variants/
+   Body: { "sku": "ZK-RUN-BLK-9", "variant_name": "Black / UK 9", "attributes_json": {"color": "Black", "size": "9"}, "price": "2499.00", "stock_quantity": 15 }
+4. Update/Delete Variant: PATCH or DELETE /api/v1/products/seller/variants/<variant_id>/
+5. Save Specification: POST /api/v1/products/seller/<product_id>/specifications/
+   Body: { "name": "Upper Material", "value": "Breathable Knit Mesh", "sort_order": 1 }
+
+FLOW 3: Warehouses, Stock Adjustments & Low-Stock Alerts
+1. Warehouses: GET or POST /api/v1/products/seller/warehouses/
+   Body: { "name": "Pune Central Hub", "code": "PUN-01", "city": "Pune", "state": "Maharashtra", "postal_code": "411001", "is_default": true }
+2. Adjust Stock (+/-): POST /api/v1/products/seller/stock/adjust/
+   Body: { "product_id": 1, "variant_id": null, "warehouse_id": 1, "delta": 25, "reason": "RESTOCK", "note": "New shipment" }
+3. Stock Movement Ledger: POST /api/v1/products/seller/stock/movements/list/ | Body: { "product_id": 1, "page": 1, "page_size": 20 }
+4. Low-Stock Alerts Badge & Drawer: GET /api/v1/products/seller/stock/alerts/

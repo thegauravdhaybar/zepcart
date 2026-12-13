@@ -1,0 +1,24 @@
+================================================================================
+APP: orders | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Shipping Partners & Delivery Charge Rules
+1. Screen: Admin -> Settings -> Shipping Methods
+   - List: GET /api/v1/orders/admin/shipping-methods/
+   - Create: POST /api/v1/orders/admin/shipping-methods/
+     Body: { "name": "Standard Delivery", "carrier_name": "Delhivery", "flat_rate": "49.00", "free_shipping_above": "499.00", "estimated_days_min": 3, "estimated_days_max": 5 }
+   - Update: PATCH /api/v1/orders/admin/shipping-methods/<method_id>/
+
+FLOW 2: Platform Order Monitoring
+1. Screen: Admin -> Orders -> All Orders Table
+   - API: POST /api/v1/orders/admin/list/
+   - Body: { "q": "ZPC-", "status": "SHIPPED", "payment_status": null, "seller_id": null, "page": 1, "page_size": 20 }
+2. Screen: Admin -> Order Detail Page
+   - API: GET /api/v1/orders/admin/<order_id>/
+
+FLOW 3: Customer Return & Restock Resolution
+1. Screen: Admin -> Orders -> Return Requests Queue
+   - API: POST /api/v1/orders/admin/returns/list/ | Body: { "status": "REQUESTED", "page": 1, "page_size": 20 }
+2. Screen: Approve / Reject Return Modal
+   - API: POST /api/v1/orders/admin/returns/<return_id>/resolve/
+   - Body: { "decision": "APPROVED", "resolution_note": "Approved for pickup and restock", "restock_inventory": true }

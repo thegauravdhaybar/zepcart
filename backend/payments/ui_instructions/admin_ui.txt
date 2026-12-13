@@ -1,0 +1,14 @@
+================================================================================
+APP: payments | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Payment Transactions Ledger & Refund Processing
+1. Screen: Admin -> Finance -> Transactions Table
+   - API: POST /api/v1/payments/admin/transactions/list/
+   - Auth: Bearer Token (#A or #SA)
+   - Body: { "q": "ZPC-", "status": "CAPTURED", "page": 1, "page_size": 20 }
+2. Screen: Issue Refund Modal
+   - API: POST /api/v1/payments/admin/refunds/
+   - Body: { "order_id": 10, "amount": "1999.00", "reason": "Returned item approved" }
+3. Screen: Refunds History Table
+   - API: POST /api/v1/payments/admin/refunds/list/ | Body: { "status": null, "page": 1, "page_size": 20 }

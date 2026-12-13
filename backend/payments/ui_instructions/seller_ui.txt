@@ -1,0 +1,11 @@
+================================================================================
+APP: payments | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+FLOW 1: Seller Subscription Plan & Entitlements
+1. Screen: Seller -> Settings -> Subscription & Billing
+   - Load Available Plans: GET /api/v1/payments/seller/plans/
+   - Load Active Plan: GET /api/v1/payments/seller/subscription/
+   - Activate / Upgrade Plan: POST /api/v1/payments/seller/subscription/
+     Auth: Bearer Token (#S - Approved Seller)
+     Body: { "plan_id": 1, "payment_reference": "pay_abc123", "auto_renew": true }

@@ -1,0 +1,30 @@
+================================================================================
+APP: adminpanel | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Admin Team Management
+1. Screen: Superadmin -> Admin Operators List
+   - API: POST /api/v1/adminpanel/superadmin/admins/list/
+   - Auth: Bearer Token (#SA)
+   - Body: { "q": "", "role": "ADMIN", "page": 1, "page_size": 20 }
+2. Screen: Superadmin -> Create New Admin Modal
+   - API: POST /api/v1/adminpanel/superadmin/admins/
+   - Auth: Bearer Token (#SA)
+   - Body: { "email": "ops.admin@zepcart.com", "full_name": "Neha Verma", "password": "AdminPassword@123", "role": "ADMIN" }
+
+FLOW 2: Platform Commission Rules
+1. Screen: Superadmin -> Revenue & Commissions
+   - Load Rules: GET /api/v1/adminpanel/superadmin/commissions/
+   - Save / Update Rule: POST /api/v1/adminpanel/superadmin/commissions/
+     Body: { "scope": "GLOBAL", "commission_percent": "12.50", "fixed_fee": "5.00", "is_active": true }
+
+FLOW 3: Global Platform Configuration
+1. Screen: Superadmin -> System Settings
+   - Load Settings: GET /api/v1/adminpanel/superadmin/settings/
+   - Update Settings: PATCH /api/v1/adminpanel/superadmin/settings/
+     Body: { "platform_name": "Zepcart", "min_payout_amount": "1000.00", "maintenance_mode": false }
+
+FLOW 4: Immutable Security Audit Logs
+1. Screen: Superadmin -> Audit Trail
+   - API: POST /api/v1/adminpanel/superadmin/audit-logs/list/
+   - Body: { "action": "SELLER_KYC", "actor_role": "ADMIN", "page": 1, "page_size": 20 }

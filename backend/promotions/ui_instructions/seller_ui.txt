@@ -1,0 +1,9 @@
+================================================================================
+APP: promotions | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+FLOW 1: Seller Store Coupon Management
+1. Create Store Coupon: POST /api/v1/promotions/seller/coupons/
+   Auth: Bearer Token (#S - Approved Seller)
+   Body: { "code": "STORE100", "title": "Flat INR 100 Off", "discount_type": "FIXED", "discount_value": "100.00", "min_order_amount": "799.00", "valid_from": "2026-12-01T00:00:00Z", "valid_until": "2027-01-31T23:59:59Z" }
+2. List Store Coupons: POST /api/v1/promotions/seller/coupons/list/ | Body: { "q": "", "page": 1, "page_size": 20 }

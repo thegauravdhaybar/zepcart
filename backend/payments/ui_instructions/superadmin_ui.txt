@@ -1,0 +1,20 @@
+================================================================================
+APP: payments | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Seller Subscription Tier Configuration
+1. Screen: Superadmin -> Monetization -> Seller Subscription Plans
+   - List Plans: GET /api/v1/payments/superadmin/plans/
+   - Create Plan: POST /api/v1/payments/superadmin/plans/
+     Auth: Bearer Token (#SA)
+     Body:
+     {
+       "name": "Pro Seller Plan",
+       "description": "Up to 500 listings + 2% commission discount",
+       "price": "999.00",
+       "duration_days": 30,
+       "max_active_products": 500,
+       "commission_discount_percent": "2.00",
+       "featured_listing_quota": 10,
+       "is_active": true
+     }

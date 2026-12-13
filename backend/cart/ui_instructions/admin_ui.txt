@@ -1,0 +1,9 @@
+================================================================================
+APP: cart | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Cart & Wishlist Conversion Metrics
+1. Screen: Admin Dashboard -> Engagement Widget
+   - API: GET /api/v1/cart/admin/stats/
+   - Auth: Bearer Token (#A or #SA)
+   - Purpose: Displays total_carts, active_cart_items, total_wishlists, and total_wishlist_items.

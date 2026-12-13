@@ -1,0 +1,17 @@
+================================================================================
+APP: reviews | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Product Detail Reviews & Verified Buyer Submission
+1. Screen: Product Detail Page -> Reviews Section
+   - API: POST /api/v1/reviews/customer/list/ (Public)
+   - Body: { "product_id": 12, "rating": null, "page": 1, "page_size": 10 }
+2. Screen: My Orders -> Delivered Item -> "Write a Review" Modal
+   - API: POST /api/v1/reviews/customer/
+   - Auth: Bearer Token (#C - Requires delivered purchase of product_id)
+   - Content-Type: multipart/form-data
+   - Fields: product_id, rating (1-5), title, comment, images (up to 5 photos)
+
+FLOW 2: Customer Notification Center
+1. Fetch Notifications: GET /api/v1/reviews/notifications/
+2. Mark Read: POST /api/v1/reviews/notifications/<notification_id>/read/

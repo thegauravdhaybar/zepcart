@@ -1,0 +1,8 @@
+================================================================================
+APP: promotions | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Bulk Campaign Cleanup
+1. Screen: Superadmin -> Marketing -> Deactivate Expired Coupons
+   - API: POST /api/v1/promotions/superadmin/coupons/purge-expired/
+   - Auth: Bearer Token (#SA)

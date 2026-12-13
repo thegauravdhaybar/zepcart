@@ -1,0 +1,22 @@
+================================================================================
+APP: cart | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Shopping Cart Drawer & Cart Page
+1. View Cart: GET /api/v1/cart/customer/
+   - Auth: Bearer Token (#C)
+   - Purpose: Renders items, live unit prices, stock warnings, subtotal, estimated_tax, and estimated_total.
+2. Add to Cart (from Product Card or PDP): POST /api/v1/cart/customer/items/
+   - Body: { "product_id": 12, "variant_id": 4, "quantity": 1 }
+3. Change Quantity (+/- Stepper): PATCH /api/v1/cart/customer/items/<item_id>/
+   - Body: { "quantity": 2 } (sending 0 deletes the item)
+4. Remove Single Item: DELETE /api/v1/cart/customer/items/<item_id>/
+5. Clear Cart: DELETE /api/v1/cart/customer/clear/
+6. Proceed to Checkout Guard: POST /api/v1/cart/customer/validate/
+   - Purpose: Verifies all items are still approved and in stock before opening the Checkout screen.
+
+FLOW 2: Wishlist Management
+1. View Wishlist: GET /api/v1/cart/customer/wishlist/ (returns count + items)
+2. Heart Icon Toggle: POST /api/v1/cart/customer/wishlist/toggle/
+   - Body: { "product_id": 12, "variant_id": null }
+3. Move to Cart Button: POST /api/v1/cart/customer/wishlist/<item_id>/move-to-cart/

@@ -1,0 +1,10 @@
+================================================================================
+APP: orders | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Emergency Order / Payment State Override
+1. Screen: Superadmin -> Order Detail -> Force Status Modal
+   - API: POST /api/v1/orders/superadmin/<order_id>/force-status/
+   - Auth: Bearer Token (#SA)
+   - Body: { "status": "CANCELLED", "payment_status": "REFUNDED", "reason": "Fraudulent transaction override" }
+   - Purpose: Overrides order/payment status for escalated support cases and writes an immutable AuditLog entry.

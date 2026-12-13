@@ -1,0 +1,9 @@
+================================================================================
+APP: reviews | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Permanent Review & S3 Photo Purge
+1. Screen: Superadmin -> Moderation -> Delete Spam Review
+   - API: DELETE /api/v1/reviews/superadmin/<review_id>/
+   - Auth: Bearer Token (#SA)
+   - Purpose: Deletes review, removes review images from S3, recalculates product average_rating, and writes AuditLog.

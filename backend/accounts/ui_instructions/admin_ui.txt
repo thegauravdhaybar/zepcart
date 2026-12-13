@@ -1,0 +1,19 @@
+================================================================================
+APP: accounts | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Admin Login & Profile
+1. Screen: Admin Portal Login
+   - API: POST /api/v1/accounts/auth/login/
+   - Body: { "email": "admin@zepcart.com", "password": "********" }
+   - Purpose: Sign in and verify user.role in ["ADMIN", "SUPERADMIN"].
+2. Screen: Admin Profile Header & Avatar Upload
+   - GET /api/v1/accounts/auth/me/
+   - POST /api/v1/accounts/auth/avatar/ (multipart/form-data: avatar=<file>)
+   - POST /api/v1/accounts/auth/password/change/
+
+FLOW 2: Inspect Individual User Account
+1. Screen: User / Seller Drawer
+   - API: GET /api/v1/accounts/admin/users/<user_id>/
+   - Auth: Bearer Token (#A)
+   - Purpose: View account verification status, phone, email, and role details.

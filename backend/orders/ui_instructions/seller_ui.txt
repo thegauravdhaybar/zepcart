@@ -1,0 +1,27 @@
+================================================================================
+APP: orders | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+FLOW 1: Seller Orders Queue & Packing
+1. Screen: Seller -> Orders -> Orders Table
+   - API: POST /api/v1/orders/seller/list/
+   - Auth: Bearer Token (#S - Approved Seller)
+   - Body: { "q": "", "status": "CONFIRMED", "page": 1, "page_size": 20 }
+2. Screen: Seller -> Order Detail Page
+   - API: GET /api/v1/orders/seller/<order_id>/
+   - Purpose: Shows customer shipping address, seller's items, commission deduction, and seller_net_amount.
+3. Screen: Mark Items Packed Action
+   - API: POST /api/v1/orders/seller/<order_id>/items/status/
+   - Body: { "item_status": "PACKED", "note": "Packed and ready for courier pickup" }
+
+FLOW 2: Create Shipment & Push Tracking Milestones
+1. Screen: Dispatch / Create Shipment Modal
+   - API: POST /api/v1/orders/seller/<order_id>/shipments/
+   - Body: { "carrier_name": "BlueDart", "tracking_number": "BD987654321IN", "tracking_url": "https://track.example.com/BD987654321IN" }
+2. Screen: Update Delivery Checkpoint
+   - API: POST /api/v1/orders/seller/shipments/<shipment_id>/tracking/
+   - Body: { "status": "DELIVERED", "location": "Pune Hub", "description": "Delivered to recipient" }
+
+FLOW 3: View Seller Return Requests
+1. Screen: Seller -> Orders -> Returns Tab
+   - API: POST /api/v1/orders/seller/returns/list/ | Body: { "status": null, "page": 1, "page_size": 20 }

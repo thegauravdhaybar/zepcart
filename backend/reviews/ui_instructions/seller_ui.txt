@@ -1,0 +1,10 @@
+================================================================================
+APP: reviews | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+FLOW 1: Seller Product Ratings & Notifications Bell
+1. View Product Reviews: POST /api/v1/reviews/seller/list/ | Body: { "product_id": 12, "rating": 5, "page": 1, "page_size": 20 }
+2. Seller Notification Bell:
+   - Fetch: GET /api/v1/reviews/notifications/?unread_only=false
+   - Mark Read: POST /api/v1/reviews/notifications/<notification_id>/read/
+   - Register Push Token: POST /api/v1/reviews/notifications/device-token/ | Body: { "platform": "WEB", "token": "<fcm_token>" }

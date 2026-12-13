@@ -1,0 +1,35 @@
+================================================================================
+APP: products | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Storefront Navigation & Filter Sidebar
+1. Screen: Top Header / Mega Menu
+   - Types: GET /api/v1/products/customer/types/
+   - Categories & SubCategories: GET /api/v1/products/customer/categories/?product_type_id=<optional_id>
+   - Brands Filter: GET /api/v1/products/customer/brands/
+   - Auth: Public (No token required)
+
+FLOW 2: Product Search, Filter & Listing Grid
+1. Screen: Catalog Listing / Search Results Page
+   - API: POST /api/v1/products/customer/list/
+   - Auth: Public
+   - Body:
+     {
+       "q": "running",
+       "product_type_id": 1,
+       "category_id": 2,
+       "brand_id": 1,
+       "min_price": 1000,
+       "max_price": 5000,
+       "in_stock_only": true,
+       "sort": "price_asc",
+       "page": 1,
+       "page_size": 20
+     }
+   - Response: { success, message, data: { results: [...], pagination: { total_items, total_pages, page, page_size, has_next, has_previous } } }
+
+FLOW 3: Product Detail Page (PDP)
+1. Screen: Product Detail View
+   - API: GET /api/v1/products/customer/<product_id>/
+   - Auth: Public
+   - Purpose: Renders S3 image gallery, variant selector (size/color), specifications table, seller store name, and live stock availability.

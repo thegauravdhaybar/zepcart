@@ -1,0 +1,26 @@
+================================================================================
+APP: products | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Catalog Master Data Management (Types, Categories, SubCategories, Brands, Attributes)
+1. Screen: Admin -> Catalog -> Product Types
+   - List Types: GET /api/v1/products/admin/types/
+   - Create Type: POST /api/v1/products/admin/types/
+     Body: { "name": "Footwear", "description": "Men & Women Shoes", "is_active": true }
+2. Screen: Admin -> Catalog -> Categories & SubCategories
+   - List Categories: GET /api/v1/products/admin/categories/
+   - Create Category: POST /api/v1/products/admin/categories/ (multipart/form-data: product_type_id, name, image, sort_order)
+   - List SubCategories: GET /api/v1/products/admin/subcategories/
+   - Create SubCategory: POST /api/v1/products/admin/subcategories/ | Body: { "category_id": 1, "name": "Running Shoes" }
+3. Screen: Admin -> Catalog -> Brands & Attributes
+   - List/Create Brands: GET or POST /api/v1/products/admin/brands/ (multipart/form-data: name, logo)
+   - List/Create Attributes: GET or POST /api/v1/products/admin/attributes/ | Body: { "product_type_id": 1, "name": "Sole Material", "is_filterable": true }
+
+FLOW 2: Product Approval & Moderation Queue
+1. Screen: Admin -> Products -> Moderation Queue
+   - API: POST /api/v1/products/admin/list/
+   - Body: { "q": "", "moderation_status": "PENDING", "page": 1, "page_size": 20 }
+2. Screen: Admin -> Approve / Reject / Suspend Product
+   - API: POST /api/v1/products/admin/<product_id>/moderate/
+   - Body (Approve): { "moderation_status": "APPROVED" }
+   - Body (Reject): { "moderation_status": "REJECTED", "moderation_note": "Incomplete product specifications." }

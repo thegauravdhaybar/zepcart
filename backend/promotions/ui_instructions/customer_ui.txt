@@ -1,0 +1,11 @@
+================================================================================
+APP: promotions | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Storefront Flash Deals & Cart Coupon Validation
+1. Home Page Flash Deals Strip: GET /api/v1/promotions/customer/flash-deals/ (Public)
+2. Cart / Checkout "Apply Coupon" Box:
+   - API: POST /api/v1/promotions/customer/coupons/validate/
+   - Auth: Bearer Token (#C)
+   - Body: { "code": "WELCOME20", "cart_subtotal": "2500.00" }
+   - Response: { success, message, data: { coupon_id, code, title, discount_amount, payable_subtotal } }

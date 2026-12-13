@@ -1,0 +1,30 @@
+================================================================================
+APP: adminpanel | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Admin Operations Dashboard
+1. Screen: Admin Home Dashboard
+   - API: GET /api/v1/adminpanel/admin/dashboard/
+   - Auth: Bearer Token (#A or #SA)
+   - Purpose: Renders KPI cards (total_users, total_customers, total_sellers, pending_seller_kyc, approved_sellers, active_banners).
+
+FLOW 2: Seller KYC Verification Workflow
+1. Screen: Seller Onboarding Queue
+   - API: POST /api/v1/adminpanel/admin/sellers/list/
+   - Body: { "q": "", "verification_status": "PENDING", "page": 1, "page_size": 20 }
+2. Screen: Seller KYC Document Inspector
+   - API: GET /api/v1/adminpanel/admin/sellers/<seller_id>/
+   - Purpose: Displays seller GSTIN, bank details, and 15-minute signed S3 preview links for uploaded KYC files.
+3. Screen: Approve / Reject Seller Action
+   - API: POST /api/v1/adminpanel/admin/sellers/<seller_id>/verify/
+   - Body (Approve): { "decision": "APPROVED" }
+   - Body (Reject): { "decision": "REJECTED", "rejection_reason": "GST certificate is blurry." }
+
+FLOW 3: User Directory & Status Moderation
+1. Search Users: POST /api/v1/adminpanel/admin/users/list/ | Body: { "q": "aarav", "role": "CUSTOMER", "page": 1, "page_size": 20 }
+2. Suspend/Activate User: PATCH /api/v1/adminpanel/admin/users/<user_id>/status/ | Body: { "is_active": false, "reason": "Policy violation" }
+
+FLOW 4: Storefront Banner Management (AWS S3)
+1. List Banners: GET /api/v1/adminpanel/admin/banners/
+2. Create Banner: POST /api/v1/adminpanel/admin/banners/ (multipart/form-data: title, subtitle, image, target_url, placement, sort_order)
+3. Update / Delete Banner: PATCH or DELETE /api/v1/adminpanel/admin/banners/<banner_id>/

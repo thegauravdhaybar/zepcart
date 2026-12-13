@@ -1,0 +1,9 @@
+================================================================================
+APP: reviews | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Review Moderation & User Notifications
+1. Filter Reviews: POST /api/v1/reviews/admin/list/ | Body: { "moderation_status": "APPROVED", "product_id": null, "page": 1, "page_size": 20 }
+2. Moderate Review: POST /api/v1/reviews/admin/<review_id>/moderate/ | Body: { "moderation_status": "REJECTED", "moderation_note": "Inappropriate language" }
+3. Send In-App Notification: POST /api/v1/reviews/admin/notifications/send/
+   Body: { "user_id": 5, "category": "SYSTEM", "title": "Account Verified", "message": "Welcome to Zepcart!", "action_url": "/dashboard" }

@@ -1,0 +1,9 @@
+================================================================================
+APP: adminpanel | ROLE: #S SELLER | FILE: seller_ui.txt
+================================================================================
+
+NOTE: Sellers do not directly call /api/v1/adminpanel/* routes.
+- Seller KYC status updates made by Admins via /api/v1/adminpanel/admin/sellers/<id>/verify/
+  are reflected in the Seller UI via:
+  1. GET /api/v1/accounts/auth/me/ -> data.seller_verification_status ("PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED")
+  2. GET /api/v1/accounts/seller/profile/ -> data.verification_status & data.rejection_reason

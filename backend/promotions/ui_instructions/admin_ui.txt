@@ -1,0 +1,10 @@
+================================================================================
+APP: promotions | ROLE: #A ADMIN | FILE: admin_ui.txt
+================================================================================
+
+FLOW 1: Platform Promo Codes & Flash Deals
+1. Create Platform Coupon: POST /api/v1/promotions/admin/coupons/
+   Body: { "code": "WELCOME20", "title": "20% Off First Order", "discount_type": "PERCENTAGE", "discount_value": "20.00", "max_discount_amount": "500.00", "min_order_amount": "999.00", "valid_from": "2026-12-01T00:00:00Z", "valid_until": "2027-01-31T23:59:59Z" }
+2. Filter Coupons: POST /api/v1/promotions/admin/coupons/list/ | Body: { "q": "WELCOME", "is_active": true, "page": 1, "page_size": 20 }
+3. Create / List Flash Deals: GET or POST /api/v1/promotions/admin/flash-deals/
+   Body: { "title": "Midnight Deal", "product_id": 1, "deal_price": "1499.00", "stock_cap": 30, "starts_at": "2026-12-01T00:00:00Z", "ends_at": "2026-12-31T23:59:59Z" }

@@ -1,0 +1,25 @@
+================================================================================
+APP: accounts | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Superadmin Login & Session Bootstrap
+1. Screen: Superadmin Login Page
+   - API: POST /api/v1/accounts/auth/login/
+   - Auth: Public
+   - Body: { "email": "superadmin@zepcart.com", "password": "********" }
+   - Purpose: Authenticates Superadmin and stores access/refresh JWT tokens.
+2. Screen: Global App Shell / Top Header
+   - API: GET /api/v1/accounts/auth/me/
+   - Auth: Bearer Token (#SA)
+   - Purpose: Confirms role == "SUPERADMIN", renders Superadmin sidebar and avatar.
+
+FLOW 2: User Role & Access Override Modal
+1. Screen: User Management -> Change Role / Activate / Suspend
+   - API: PATCH /api/v1/accounts/superadmin/users/<user_id>/role/
+   - Auth: Bearer Token (#SA)
+   - Body: { "role": "ADMIN", "is_active": true }
+   - Purpose: Promote/demote user roles (SUPERADMIN, ADMIN, SELLER, CUSTOMER) or suspend compromised accounts.
+
+FLOW 3: Security & Token Lifecycle
+1. Refresh Token: POST /api/v1/accounts/auth/token/refresh/ | Body: { "refresh": "<token>" }
+2. Logout: POST /api/v1/accounts/auth/logout/ | Body: { "refresh": "<token>" }

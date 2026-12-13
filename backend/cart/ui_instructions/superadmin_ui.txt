@@ -1,0 +1,9 @@
+================================================================================
+APP: cart | ROLE: #SA SUPERADMIN | FILE: superadmin_ui.txt
+================================================================================
+
+FLOW 1: Customer Support Cart Reset
+1. Screen: Superadmin -> User Detail -> Support Actions -> Clear Cart
+   - API: DELETE /api/v1/cart/superadmin/users/<user_id>/clear/
+   - Auth: Bearer Token (#SA)
+   - Purpose: Clears stuck/corrupted cart items for a specific customer and records an AuditLog entry.

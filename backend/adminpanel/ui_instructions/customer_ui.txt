@@ -1,0 +1,9 @@
+================================================================================
+APP: adminpanel | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Home & Category Promotional Banners
+1. Screen: Customer Home Page Hero Slider
+   - API: GET /api/v1/adminpanel/customer/banners/?placement=HOME_HERO
+   - Auth: Public (No token required)
+   - Response: { success, message, data: [{ id, title, subtitle, image_url, target_url, placement, sort_order }] }

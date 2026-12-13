@@ -1,0 +1,23 @@
+================================================================================
+APP: payments | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Online Razorpay Checkout & Tax Invoice Download
+1. Step 1 (After placing order with payment_method="RAZORPAY"):
+   - API: POST /api/v1/payments/customer/razorpay/create-order/
+   - Auth: Bearer Token (#C)
+   - Body: { "order_id": 15 }
+   - Purpose: Returns gateway_order_id and amount_paise to open Razorpay Checkout modal.
+2. Step 2 (Razorpay Checkout Success Handler):
+   - API: POST /api/v1/payments/customer/razorpay/verify/
+   - Body:
+     {
+       "razorpay_order_id": "order_xxxx",
+       "razorpay_payment_id": "pay_xxxx",
+       "razorpay_signature": "<hmac_sha256>",
+       "method": "upi"
+     }
+   - Purpose: Verifies HMAC signature, marks order PAID/CONFIRMED, and generates S3 PDF tax invoice.
+3. Step 3 (My Orders -> Download Invoice Button):
+   - API: GET /api/v1/payments/customer/orders/<order_id>/invoice/
+   - Purpose: Returns 15-minute presigned S3 PDF download_url.

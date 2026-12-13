@@ -1,0 +1,28 @@
+================================================================================
+APP: accounts | ROLE: #C CUSTOMER | FILE: customer_ui.txt
+================================================================================
+
+FLOW 1: Customer Registration, Login & Password Recovery
+1. Register: POST /api/v1/accounts/auth/register/
+   Body: { "email": "buyer@example.com", "phone": "+919988776655", "full_name": "Aarav Patel", "password": "Password@123", "role": "CUSTOMER" }
+2. Verify OTP: POST /api/v1/accounts/auth/otp/verify/
+   Body: { "identifier": "buyer@example.com", "purpose": "REGISTER", "otp_code": "123456" }
+3. Login: POST /api/v1/accounts/auth/login/
+   Body: { "email": "buyer@example.com", "password": "Password@123" }
+4. Forgot Password:
+   - Step A: POST /api/v1/accounts/auth/password/reset/request/ | Body: { "email": "buyer@example.com" }
+   - Step B: POST /api/v1/accounts/auth/password/reset/confirm/ | Body: { "email": "buyer@example.com", "otp_code": "123456", "new_password": "NewPassword@123" }
+
+FLOW 2: Customer Profile & Avatar
+1. Screen: My Account -> Profile
+   - GET /api/v1/accounts/customer/profile/
+   - PATCH /api/v1/accounts/customer/profile/ | Body: { "full_name": "Aarav P.", "gender": "MALE", "date_of_birth": "1996-05-20" }
+   - POST /api/v1/accounts/auth/avatar/ (multipart/form-data: avatar=<image>)
+
+FLOW 3: Saved Shipping Addresses Book
+1. Screen: My Account -> Addresses & Checkout Address Selector
+   - List Addresses: GET /api/v1/accounts/customer/addresses/
+   - Add Address: POST /api/v1/accounts/customer/addresses/
+     Body: { "label": "HOME", "recipient_name": "Aarav Patel", "phone": "+919988776655", "line1": "Flat 402, Green Residency", "city": "Pune", "state": "Maharashtra", "postal_code": "411001", "is_default": true }
+   - Edit Address: PATCH /api/v1/accounts/customer/addresses/<address_id>/
+   - Delete Address: DELETE /api/v1/accounts/customer/addresses/<address_id>/
